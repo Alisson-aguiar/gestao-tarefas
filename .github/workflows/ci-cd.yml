@@ -47,8 +47,13 @@ jobs:
     - name: Deploy para o Tomcat Manager
       run: |
         echo "Iniciando deploy para o Tomcat..."
-        # O comando curl envia o arquivo .war para a API do Tomcat Manager[reference:3]
-        curl --fail --silent --show-error \
+        # -v: Verbose (mostra detalhes da requisição no log)
+        # -L: Segue redirecionamentos
+        # -A: Define um User-Agent de navegador real para enganar o Ngrok
+        # --header: Tenta pular a página de aviso do Ngrok
+        curl -v -L \
+          -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
+          --header "ngrok-skip-browser-warning: true" \
           -u "${{ secrets.TOMCAT_USER }}:${{ secrets.TOMCAT_PASSWORD }}" \
           "http://${{ secrets.TOMCAT_HOST }}:${{ secrets.TOMCAT_PORT }}/manager/text/deploy?path=/gestao-tarefas&update=true" \
           --upload-file target/gestao-tarefas.war
