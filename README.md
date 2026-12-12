@@ -86,8 +86,5 @@ Os testes validam as regras de negócio de prazos, atribuições e exclusões na
 
 LinkedIn: [https://www.linkedin.com/in/alisson-aguiars2k/]
 
-<<<<<<< HEAD
 GitHub: [https://github.com/Alisson-aguiar/profile]
-=======
-GitHub: [https://github.com/Alisson-aguiar/profile]
->>>>>>> 9076799e1834d18a4b1b0ff64aba4bb4199cb4fb
+
