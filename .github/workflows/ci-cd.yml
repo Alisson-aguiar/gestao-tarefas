@@ -1,0 +1,55 @@
+name: Java CI/CD with Maven and Tomcat
+
+on:
+  push:
+    branches: [ "main", "master" ] # Dispara a pipeline ao dar push nestas branches
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest # O GitHub fornece uma máquina virtual Linux temporária
+
+    steps:
+    - name: Checkout do código
+      uses: actions/checkout@v4
+
+    - name: Configurar o JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin' # A mesma distribuição que você usa localmente
+        cache: 'maven' # Acelera o build salvando as dependências do Maven
+
+    - name: Compilar e rodar os testes
+      run: mvn clean package # O Maven compila, roda os testes (JUnit) e gera o .war
+
+    - name: Salvar o artefato (.war)
+      uses: actions/upload-artifact@v4
+      with:
+        name: gestao-tarefas-war
+        path: target/gestao-tarefas.war # Guarda o .war para ser usado no deploy
+
+  deploy:
+    name: Deploy to Tomcat
+    needs: build-and-test # Só roda se o job de build e testes passar
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' # Só faz deploy na branch principal
+
+    steps:
+    - name: Baixar o artefato (.war)
+      uses: actions/download-artifact@v4
+      with:
+        name: gestao-tarefas-war
+        path: target/
+
+    - name: Deploy para o Tomcat Manager
+      run: |
+        echo "Iniciando deploy para o Tomcat..."
+        # O comando curl envia o arquivo .war para a API do Tomcat Manager[reference:3]
+        curl --fail --silent --show-error \
+          -u "${{ secrets.TOMCAT_USER }}:${{ secrets.TOMCAT_PASSWORD }}" \
+          "http://${{ secrets.TOMCAT_HOST }}:${{ secrets.TOMCAT_PORT }}/manager/text/deploy?path=/gestao-tarefas&update=true" \
+          --upload-file target/gestao-tarefas.war
+        echo "Deploy concluído com sucesso!"
