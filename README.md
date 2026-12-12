@@ -71,8 +71,8 @@ As regras abaixo foram testadas unitariamente e são validadas na camada de `Ser
 ### 🧪 Testes
 
 Para rodar os testes unitários (JUnit + Mockito):
-```bash
-mvn test
+    ```bash
+    mvn test
 
 Os testes validam as regras de negócio de prazos, atribuições e exclusões na camada de serviço, sem necessidade de conexão com o banco.
 
