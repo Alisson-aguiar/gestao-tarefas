@@ -56,21 +56,25 @@ As regras abaixo foram testadas unitariamente e são validadas na camada de `Ser
 1.  **Crie o banco de dados** no PostgreSQL:
     ```sql
     CREATE DATABASE taskmanager WITH ENCODING 'UTF8';
+    
 **Obs**: O Hibernate configurará as tabelas automaticamente (hbm2ddl.auto=update) ao iniciar.
 2.  **Configure a conexão:** Verifique se as credenciais no arquivo:
     src/main/resources/META-INF/persistence.xml coincidem com a do seu PostgreSQL local (porta, usuário e senha).
+    
 3.  **Compile e empacote** a aplicação:
     ```sql
     mvn clean package
 4.  **Faça o deploy** no Tomcat:
     Copie o arquivo target/gestao-tarefas.war para a pasta webapps do seu Tomcat e inicie o servidor.
-5.  **Acesse no navegador:**
+    
+6.  **Acesse no navegador:**
     ```text
     http://localhost:8080/gestao-tarefas/
 
 ### 🧪 Testes
 
 Para rodar os testes unitários (JUnit + Mockito):
+
     ```bash
     mvn test
 
@@ -83,4 +87,3 @@ Os testes validam as regras de negócio de prazos, atribuições e exclusões na
 LinkedIn: [https://www.linkedin.com/in/alisson-aguiars2k/]
 
 GitHub: [https://github.com/Alisson-aguiar/profile]
-
