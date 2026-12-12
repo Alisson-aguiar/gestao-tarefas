@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.layout-topbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    padding: 0 2rem;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.layout-topbar-logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #3b82f6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.layout-topbar-logo i {
+    font-size: 2rem;
+}
+
+/* Remove bordas do menubar para integrar ao topbar */
+.layout-topbar .ui-menubar {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Conteúdo principal */
+.layout-main {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: calc(100vh - 140px);
+}
+
+/* Cards do Dashboard */
+.dashboard-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 12px;
+    background: #fff;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card i {
+    font-size: 3rem;
+    color: #3b82f6;
+    margin-bottom: 1rem;
+}
+
+.dashboard-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #1e293b;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Painéis e Tabelas */
+.ui-panel {
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0 !important;
+}
+
+.ui-panel-titlebar {
+    border-radius: 12px 12px 0 0 !important;
+    background-color: #f8fafc !important;
+    color: #1e293b !important;
+    font-weight: 600;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ui-toolbar {
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+/* Footer */
+.layout-footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #94a3b8;
+    font-size: 0.875rem;
+    border-top: 1px solid #e2e8f0;
+    background: #fff;
+}

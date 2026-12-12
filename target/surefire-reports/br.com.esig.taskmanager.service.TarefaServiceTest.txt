@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: br.com.esig.taskmanager.service.TarefaServiceTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.063 s -- in br.com.esig.taskmanager.service.TarefaServiceTest

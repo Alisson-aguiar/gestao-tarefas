@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html" xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Tarefas</title>
+</h:head>
+<h:body>
+    <ui:composition template="/template/layout.xhtml">
+        <ui:define name="content">
+
+            <div class="grid" style="margin-bottom: 1rem;">
+                <div class="col-12">
+                    <h2 style="color: #1e293b; margin: 0;">Gestão de Tarefas</h2>
+                </div>
+            </div>
+
+            <h:form id="formLista">
+                <p:growl id="msgs" showDetail="true" life="4000" />
+
+                <!-- Filtros -->
+                <p:panel header="Filtros de Pesquisa" style="margin-bottom: 1.5rem;">
+                    <div class="grid">
+                        <div class="col-12 md:col-3">
+                            <p:outputLabel for="filtroTitulo" value="Título:"
+                                style="font-weight: 600; color: #475569; margin-bottom: 5px; display: block;" />
+                            <p:inputText id="filtroTitulo" value="#{tarefaBean.filtro.titulo}" style="width: 100%;"
+                                placeholder="Buscar por título..." />
+                        </div>
+                        <div class="col-12 md:col-3">
+                            <p:outputLabel for="filtroProjeto" value="Projeto:"
+                                style="font-weight: 600; color: #475569; margin-bottom: 5px; display: block;" />
+                            <p:selectOneMenu id="filtroProjeto" value="#{tarefaBean.filtro.projetoId}" style="width: 100%;">
+                                <f:selectItem itemLabel="Todos" itemValue="#{null}" />
+                                
+                                <f:selectItems value="#{tarefaBean.listaProjetos}" var="p" itemLabel="#{p.nome}" itemValue="#{p.id}" />
+                            </p:selectOneMenu>
+                        </div>
+                        <div class="col-12 md:col-3">
+                            <p:outputLabel for="filtroStatus" value="Status:"
+                                style="font-weight: 600; color: #475569; margin-bottom: 5px; display: block;" />
+                            <p:selectOneMenu id="filtroStatus" value="#{tarefaBean.filtro.status}" style="width: 100%;">
+                                <f:selectItem itemLabel="Todos" itemValue="#{null}" />
+                                <f:selectItems value="#{tarefaBean.statusTarefa}" var="s" itemLabel="#{s.descricao}"
+                                    itemValue="#{s}" />
+                            </p:selectOneMenu>
+                        </div>
+                        <div class="col-12 md:col-3">
+                            <p:outputLabel for="filtroPrioridade" value="Prioridade:"
+                                style="font-weight: 600; color: #475569; margin-bottom: 5px; display: block;" />
+                            <p:selectOneMenu id="filtroPrioridade" value="#{tarefaBean.filtro.prioridade}"
+                                style="width: 100%;">
+                                <f:selectItem itemLabel="Todas" itemValue="#{null}" />
+                                <f:selectItems value="#{tarefaBean.prioridadeTarefa}" var="pr"
+                                    itemLabel="#{pr.descricao}" itemValue="#{pr}" />
+                            </p:selectOneMenu>
+                        </div>
+                    </div>
+                    <br />
+                    <p:defaultCommand target="btnPesquisar" />
+                    <div style="text-align: right;">
+                        <p:commandButton value="Limpar" icon="pi pi-times" action="#{tarefaBean.limparFiltro}"
+                            process="@form"
+                            update="filtroTitulo filtroProjeto filtroStatus filtroPrioridade tabelaTarefas"
+                            styleClass="ui-button-secondary ui-button-text-only" />
+                        <p:commandButton id="btnPesquisar" value="Pesquisar" icon="pi pi-search"
+                            action="#{tarefaBean.pesquisar}" process="@form" update="tabelaTarefas"
+                            styleClass="ui-button-success" style="margin-left: 0.5rem;" />
+                    </div>
+                </p:panel>
+
+                <!-- Tabela -->
+                <p:panel>
+                    <p:toolbar style="margin-bottom: 1rem; background: transparent; border: none; padding: 0;">
+                        <p:toolbarGroup align="left">
+                            <p:commandButton value="Nova Tarefa" icon="pi pi-plus" action="#{tarefaBean.novo}"
+                                update=":formCadastro:painelCadastro" oncomplete="PF('dialogTarefa').show()"
+                                styleClass="ui-button-raised" />
+                        </p:toolbarGroup>
+                    </p:toolbar>
+
+                    <p:dataTable id="tabelaTarefas" var="t" value="#{tarefaBean.lazyTarefas}" lazy="true"
+                        emptyMessage="Nenhuma tarefa encontrada." rows="10" paginator="true" responsiveLayout="scroll"
+                        styleClass="ui-datatable-striped">
+                        <p:column headerText="ID" style="width: 60px; text-align: center;">
+                            <h:outputText value="#{t.id}" />
+                        </p:column>
+                        <p:column headerText="Título">
+                            <h:outputText value="#{t.titulo}" style="font-weight: 500;" />
+                        </p:column>
+                        <p:column headerText="Projeto">
+                            <h:outputText value="#{t.projeto.nome}" style="color: #64748b;" />
+                        </p:column>
+                        <p:column headerText="Responsável">
+                            <h:outputText value="#{t.responsavel != null ? t.responsavel.nome : 'Não atribuído'}" />
+                        </p:column>
+                        <p:column headerText="Prazo" style="width: 100px;">
+                            <h:outputText value="#{t.prazo}" />
+                        </p:column>
+
+                        <p:column headerText="Status" style="width: 120px;">
+                            <p:tag value="#{t.status.descricao}"
+                                severity="#{t.status.name() == 'CONCLUIDA' ? 'success' : (t.status.name() == 'EM_ANDAMENTO' ? 'warning' : (t.status.name() == 'CANCELADA' ? 'danger' : 'info'))}" />
+                        </p:column>
+                        <p:column headerText="Prioridade" style="width: 100px;">
+                            <p:tag value="#{t.prioridade.descricao}"
+                                severity="#{t.prioridade.name() == 'URGENTE' ? 'danger' : (t.prioridade.name() == 'ALTA' ? 'warning' : 'info')}" />
+                        </p:column>
+
+                        <p:column headerText="Ações" style="width: 120px; text-align: center;">
+                            <p:commandButton icon="pi pi-pencil" title="Editar" action="#{tarefaBean.setTarefa(t)}"
+                                update=":formCadastro:painelCadastro" oncomplete="PF('dialogTarefa').show()"
+                                styleClass="ui-button-info ui-button-rounded" style="margin-right: 0.5rem;" />
+                            <p:commandButton icon="pi pi-trash" title="Excluir"
+                                styleClass="ui-button-danger ui-button-rounded" action="#{tarefaBean.setTarefa(t)}"
+                                update=":formLista:msgs" oncomplete="PF('dialogExclusao').show()" />
+                        </p:column>
+                    </p:dataTable>
+                </p:panel>
+
+                <p:confirmDialog widgetVar="dialogExclusao" header="Confirmação"
+                    message="Tem certeza que deseja excluir esta tarefa?" severity="WARN">
+                    <p:commandButton value="Sim, Excluir" icon="pi pi-check" action="#{tarefaBean.excluir()}"
+                        process="@this" update=":formLista:msgs :formLista:tabelaTarefas"
+                        styleClass="ui-button-danger" />
+                </p:confirmDialog>
+            </h:form>
+
+            <!-- Modal de Cadastro -->
+            <h:form id="formCadastro">
+                <p:dialog id="painelCadastro" widgetVar="dialogTarefa" header="Dados da Tarefa" modal="true"
+                    resizable="false" width="700">
+
+                    <p:panelGrid columns="2" layout="grid" style="width: 100%;">
+                        <p:outputLabel for="titulo" value="Título:" style="font-weight: 600;" />
+                        <p:inputText id="titulo" value="#{tarefaBean.tarefa.titulo}" required="true"
+                            requiredMessage="O título é obrigatório." style="width: 100%;" />
+
+                        <p:outputLabel for="projeto" value="Projeto:" style="font-weight: 600; margin-top: 10px;" />
+                        <p:selectOneMenu id="projeto" value="#{tarefaBean.tarefa.projeto}" required="true"
+                            requiredMessage="O projeto é obrigatório." converter="#{projetoConverter}"
+                            style="width: 100%;">
+                            <f:selectItem itemLabel="Selecione..." itemValue="#{null}" />
+                            <f:selectItems value="#{tarefaBean.listaProjetos}" var="p" itemLabel="#{p.nome}"
+                                itemValue="#{p}" />
+                        </p:selectOneMenu>
+
+                        <p:outputLabel for="responsavel" value="Responsável:"
+                            style="font-weight: 600; margin-top: 10px;" />
+                        <p:selectOneMenu id="responsavel" value="#{tarefaBean.tarefa.responsavel}"
+                            converter="#{usuarioConverter}" style="width: 100%;">
+                            <f:selectItem itemLabel="Sem responsável" itemValue="#{null}" />
+                            <f:selectItems value="#{tarefaBean.listaUsuarios}" var="u" itemLabel="#{u.nome}"
+                                itemValue="#{u}" />
+                        </p:selectOneMenu>
+
+                        <p:outputLabel for="prazo" value="Prazo:" style="font-weight: 600; margin-top: 10px;" />
+                        <p:datePicker id="prazo" value="#{tarefaBean.tarefa.prazo}" showOnFocus="false"
+                            style="width: 100%;" />
+
+                        <p:outputLabel for="status" value="Status:" style="font-weight: 600; margin-top: 10px;" />
+                        <p:selectOneMenu id="status" value="#{tarefaBean.tarefa.status}" style="width: 100%;">
+                            <f:selectItems value="#{tarefaBean.statusTarefa}" var="s" itemLabel="#{s.descricao}"
+                                itemValue="#{s}" />
+                        </p:selectOneMenu>
+
+                        <p:outputLabel for="prioridade" value="Prioridade:"
+                            style="font-weight: 600; margin-top: 10px;" />
+                        <p:selectOneMenu id="prioridade" value="#{tarefaBean.tarefa.prioridade}" style="width: 100%;">
+                            <f:selectItems value="#{tarefaBean.prioridadeTarefa}" var="pr" itemLabel="#{pr.descricao}"
+                                itemValue="#{pr}" />
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+
+                    <br />
+                    <div style="text-align: right;">
+                        <p:commandButton value="Salvar Tarefa" icon="pi pi-save" action="#{tarefaBean.salvar}"
+                            process="@form"
+                            update=":formLista:msgs :formLista:tabelaTarefas :formCadastro:painelCadastro"
+                            oncomplete="if (args &amp;&amp; !args.validationFailed) { PF('dialogTarefa').hide(); }"
+                            styleClass="ui-button-success" />
+                    </div>
+                </p:dialog>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</h:body>
+
+</html>

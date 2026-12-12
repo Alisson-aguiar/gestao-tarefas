@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html" xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestão de Tarefas</title>
+    <h:outputStylesheet name="css/estilo.css" library="resources" />
+</h:head>
+<h:body>
+
+    <!-- Topbar usando Flexbox Inline -->
+    <div class="layout-topbar" style="display: flex; justify-content: space-between; align-items: center;">
+
+        <!-- Logo -->
+        <div>
+            <a href="#{request.contextPath}/index.xhtml"
+                style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <i class="pi pi-briefcase" style="font-size: 2rem; color: #3b82f6;"></i>
+                <span style="font-weight: 700; font-size: 1.5rem; color: #3b82f6;">TaskManager</span>
+            </a>
+        </div>
+
+        <!-- Menu Central -->
+        <div style="flex-grow: 1; display: flex; margin-left: 2rem;">
+            <p:menubar style="border: none; background: transparent; padding: 0;">
+                <p:submenu label="Cadastros" icon="pi pi-database">
+                    <p:menuitem value="Usuários" icon="pi pi-users" outcome="/usuario/lista" />
+                    <p:menuitem value="Projetos" icon="pi pi-folder" outcome="/projeto/lista" />
+                    <p:menuitem value="Tarefas" icon="pi pi-check-square" outcome="/tarefa/lista" />
+                </p:submenu>
+            </p:menubar>
+        </div>
+
+        <!-- Área do Usuário -->
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div style="text-align: right; line-height: 1.2;">
+                <div style="font-weight: 600; color: #1e293b; font-size: 0.95rem;">#{loginBean.usuarioLogado.nome}</div>
+                <div style="font-size: 0.75rem; color: #64748b;">#{loginBean.usuarioLogado.papel.descricao}</div>
+            </div>
+
+            <h:form id="formLogout" style="margin: 0;">
+                <p:commandButton value="Sair" icon="pi pi-power-off" action="#{loginBean.logout}"
+                    styleClass="ui-button-danger ui-button-outlined ui-button-rounded" ajax="false" />
+            </h:form>
+        </div>
+    </div>
+
+    <!-- Conteúdo Dinâmico -->
+    <div class="layout-main">
+        <ui:insert name="content" />
+    </div>
+
+    <!-- Rodapé -->
+    <div class="layout-footer">
+        &#169; 2026 TaskManager - Sistema de Gestão de Tarefas Colaborativo. Todos os direitos reservados.
+    </div>
+
+    <p:ajaxStatus
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.7); z-index:9999; display:none;">
+        <f:facet name="start">
+            <div style="display:flex; justify-content:center; align-items:center; height:100%; flex-direction:column;">
+                <i class="pi pi-spin pi-spinner" style="font-size: 4rem; color: #3b82f6;"></i>
+                <h3 style="color: #333; margin-top: 1rem;">Processando...</h3>
+            </div>
+        </f:facet>
+        <f:facet name="complete">
+            <h:outputText value="" />
+        </f:facet>
+    </p:ajaxStatus>
+
+</h:body>
+
+</html>

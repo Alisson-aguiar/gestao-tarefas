@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html" xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - TaskManager</title>
+    <h:outputStylesheet name="css/estilo.css" library="resources" />
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f6f8;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-logo i {
+            font-size: 2.5rem;
+        }
+    </style>
+</h:head>
+<h:body>
+    <h:form id="formLogin">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="pi pi-briefcase"></i>
+                <span>TaskManager</span>
+            </div>
+            <p style="color: #64748b; margin-bottom: 2rem;">Faça login para acessar o sistema</p>
+
+            <p:growl id="msgs" showDetail="true" life="4000" />
+
+            <div class="grid" style="text-align: left; margin-bottom: 1.5rem;">
+                <div class="col-12">
+                    <p:outputLabel for="email" value="E-mail:"
+                        style="font-weight: 600; margin-bottom: 5px; display: block;" />
+                    <p:inputText id="email" value="#{loginBean.email}" required="true"
+                        requiredMessage="O e-mail é obrigatório." style="width: 100%;" />
+                </div>
+                <div class="col-12" style="margin-top: 1rem;">
+                    <p:outputLabel for="senha" value="Senha:"
+                        style="font-weight: 600; margin-bottom: 5px; display: block;" />
+                    <p:password id="senha" value="#{loginBean.senha}" required="true" feedback="false"
+                        requiredMessage="A senha é obrigatória." style="width: 100%;" />
+                </div>
+            </div>
+
+            <p:commandButton value="Entrar" icon="pi pi-sign-in" action="#{loginBean.login}" update=":formLogin:msgs"
+                styleClass="ui-button-primary" style="width: 100%;" />
+        </div>
+    </h:form>
+</h:body>
+
+</html>
