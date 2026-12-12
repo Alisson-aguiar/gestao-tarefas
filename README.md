@@ -1,5 +1,7 @@
 # Sistema de Gestão de Tarefas Colaborativo 🚀
 
+![CI/CD](https://github.com/Alisson-aguiar/gestao-tarefas/actions/workflows/ci-cd.yml/badge.svg)
+
 Sistema web desenvolvido como projeto de portfólio para demonstrar domínio em **Java EE (Jakarta EE)**, **JSF**, **PrimeFaces**, **JPA/Hibernate** e **Regras de Negócio**. O projeto simula um ambiente corporativo de gestão de projetos e tarefas, com controle de acesso, auditoria e validações rigorosas.
 
 ## 🛠️ Tecnologias Utilizadas
