@@ -52,9 +52,10 @@ jobs:
         # -A: Define um User-Agent de navegador real para enganar o Ngrok
         # --header: Tenta pular a página de aviso do Ngrok
         curl -v -L \
+          -H "Expect:" \
           -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
           --header "ngrok-skip-browser-warning: true" \
           -u "${{ secrets.TOMCAT_USER }}:${{ secrets.TOMCAT_PASSWORD }}" \
-          "http://${{ secrets.TOMCAT_HOST }}:${{ secrets.TOMCAT_PORT }}/manager/text/deploy?path=/gestao-tarefas&update=true" \
+          "https://${{ secrets.TOMCAT_HOST }}:${{ secrets.TOMCAT_PORT }}/manager/text/deploy?path=/gestao-tarefas&update=true" \
           --upload-file target/gestao-tarefas.war
         echo "Deploy concluído com sucesso!"
